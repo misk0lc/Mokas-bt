@@ -1,0 +1,50 @@
+composer create-project laravel/laravel mokas-bt
+
+php artisan install:api
+
+php artisan make:model -mfscr
+
+.env módosítása
+
+migration átírása
+
+manualis seeder létrehozása
+
+model protected $fillable =[vmi, vmi, vmi,]
+
+CONTROLLER
+
+return response() (EZUTÁN AMIT VISSZ AAKARUNK ADNI)
+
+index
+return repsonse()->json(Task:all()); (JSONT AKARUNK VISSZAADNI, ÉS A TASKBÓL AZ ÖSSZESET)
+
+show
+return response()-json($task); (JSONT ADUNK VISSZA, ÉS CSAK A $TASK-OT AZAZ ID ALAPJÁN)
+
+store
+Request $request azaz amit a postman bodyba adunk meg
+
+1.validájuk a beérkező adatot
+$validated = $request->validate([
+	'title' => 'required|string|max:255',
+	'description' => 'nullable|string',
+	'status' => 'required|in:pending,in_progress,completed',
+]);
+
+2.létrehozzuk az adatot ha átment
+//létrehozás
+	$task = Task::create($validated);
+
+3.visszatérünk az adattal és 201 created
+//visszatérés
+	return response()->json($task);
+
+update
+ugyan az mint a store csak létrehozás helyett $task->update($validated);
+majd visszatérünk a $taskal
+
+delete
+
+$task->delete();
+return response->json([message=>'feladat törölve']);
